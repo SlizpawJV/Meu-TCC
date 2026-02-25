@@ -1,2 +1,1 @@
-# Meu-TCC
-Projeto TCC Academico
+# Projeto_TCC

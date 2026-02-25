@@ -1,0 +1,89 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f6fa;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.pagamento-container {
+    background-color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.pagamento-container h2 {
+    margin-bottom: 30px;
+    color: #143f74;
+    font-size: 26px;
+}
+
+.metodo {
+    display: block;
+    background-color: #f1f4f9;
+    border: 2px solid #d4dbe4;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.metodo:hover {
+    background-color: #e1ecf9;
+    border-color: #7ba8e3;
+}
+
+.metodo input[type="radio"] {
+    margin-right: 12px;
+    transform: scale(1.2);
+    vertical-align: middle;
+}
+
+.btn-pagar {
+    background-color: #143f74;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.btn-pagar:hover {
+    background-color: #0d2c53;
+}
+
+@media (max-width: 600px) {
+    .pagamento-container {
+        padding: 30px 20px;
+    }
+
+    .pagamento-container h2 {
+        font-size: 22px;
+    }
+
+    .metodo {
+        font-size: 16px;
+        padding: 14px 16px;
+    }
+
+    .btn-pagar {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+}

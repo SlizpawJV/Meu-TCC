@@ -1,0 +1,214 @@
+.menu-toggle{
+    position: fixed; 
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    cursor: pointer;
+    z-index: 1100;
+}
+.menu-toggle:hover{ background: rgba(255,255,255,.15); }
+
+/* Sidebar */
+.sidebar{
+    position: fixed;
+    top: 0;
+    left: -280px;            /* escondida */
+    width: 280px;
+    height: 100vh;
+    background: #3a3a4d; /* Cor mais clara e moderna */
+    color: #fff;
+    padding: 20px 14px;
+    box-shadow: 2px 0 10px rgba(0,0,0,.45);
+    transition: left .3s ease;
+    z-index: 1500;           /* acima de tudo */
+}
+.sidebar.active{ left: 0; }
+
+.sidebar .close-btn{
+    position: absolute;
+    top: 10px;
+    left: 12px;      /* Espaço da borda esquerda */
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+}
+
+.sidebar ul{
+    list-style: none;
+    margin: 60px 0 0 0;
+    padding: 0;
+}
+.sidebar li{ margin: 10px 0; }
+
+.sidebar a,
+.sidebar button{
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 12px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, padding-left .2s ease;
+    font-family: 'Roboto', sans-serif;
+}
+.sidebar a:hover,
+.sidebar button:hover{
+    background: rgba(255,255,255,.12);
+    padding-left: 16px;
+}
+
+/* botão sair dentro da sidebar */
+.logout-btn-sidebar{
+    width: 100%;
+    text-align: left;
+}
+
+/* Dark mode já existe no seu CSS principal,
+   mas deixo compatível com o modal dentro da sidebar */
+body.dark-mode .sidebar{ 
+    background: #2c2c3a; /* Um tom mais claro para o dark mode */
+}
+
+/* Mega-menu — versão compacta */
+.mega-menu {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    top: 52px;
+    width: calc(100% - 120px);
+    max-width: 980px;
+    background: rgba(25,25,25,0.96);
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.55);
+    z-index: 999;
+    display: none;
+    transition: opacity .18s ease, transform .14s ease;
+    opacity: 0;
+    pointer-events: none;
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+}
+
+/* mostrar com transição */
+.mega-menu.show {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* grid de categorias — compacto */
+.categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(64px, 1fr));
+    gap: 10px;
+    align-items: center;
+    justify-items: center;
+    padding: 6px;
+}
+
+/* item compacto */
+.categorias-grid a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    text-decoration: none;
+    color: #eaeaea;
+    background: transparent;
+    border-radius: 8px;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    min-height: 72px;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ícone menor */
+.categorias-grid a img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.45);
+    transition: transform .12s ease;
+}
+
+/* hover mais sutil */
+.categorias-grid a:hover,
+.categorias-grid a:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.5);
+    background: rgba(255,255,255,0.02);
+    outline: none;
+}
+
+/* texto do label */
+.categorias-grid a p,
+.categorias-grid a span,
+.categorias-grid a {
+    font-size: 12px;
+    color: #e8e8e8;
+}
+
+/* responsivo compacto */
+@media (max-width: 1100px) {
+    .categorias-grid { grid-template-columns: repeat(6, minmax(64px, 1fr)); gap: 8px; }
+    .mega-menu { width: calc(100% - 60px); top: 54px; padding: 8px; max-width: 760px; }
+    .categorias-grid a img { width: 36px; height: 36px; }
+    .categorias-grid a { min-height: 64px; font-size: 11px; }
+}
+
+@media (max-width: 720px) {
+    .categorias-grid { grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 8px; }
+    .mega-menu { position: fixed; left: 12px; right: 12px; top: 64px; max-height: calc(100vh - 110px); overflow: auto; }
+    .categorias-grid a img { width: 34px; height: 34px; }
+}
+
+/* muito pequeno — mostrar apenas ícones (opcional) */
+@media (max-width: 420px) {
+    .categorias-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .categorias-grid a { font-size: 0; } /* esconde label */
+    .categorias-grid a::after { content: attr(aria-label); font-size: 11px; display: block; margin-top: 4px; color: #ddd; } /* mostra label via aria-label */
+    .categorias-grid a img { width: 36px; height: 36px; }
+}
+
+/* pequenas melhorias de scrollbar e foco */
+.mega-menu::-webkit-scrollbar { height: 6px; width: 6px; }
+.mega-menu::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 6px; }
+.categorias-grid a:focus-visible {
+    box-shadow: 0 0 0 3px rgba(140,91,63,0.14), 0 8px 16px rgba(0,0,0,0.45);
+    transform: translateY(-4px);
+}
+
+/* pequena legenda superior (opcional) */
+.mega-menu .categoria-titulo {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f7efe6;
+    font-size: 14px;
+}
